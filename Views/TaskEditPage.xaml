@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MaintenanceMinder.ViewModels"
+             x:Class="MaintenanceMinder.Views.TaskEditPage"
+             Title="{Binding Title}">
+
+    <ContentPage.BindingContext>
+        <vm:TaskEditViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+            <Label 
+                Text="Task Information"
+                FontSize="20"
+                FontAttributes="Bold" />
+
+            <Entry 
+                Placeholder="Task Name"
+                Text="{Binding TaskModel.Name}" />
+
+            <Entry 
+                Placeholder="Description"
+                Text="{Binding TaskModel.Description}" />
+
+            <Label 
+                Text="Schedule"
+                FontSize="20"
+                FontAttributes="Bold"
+                Margin="0,20,0,0" />
+
+            <Label 
+                Text="Schedule Type" />
+            <Picker 
+                SelectedItem="{Binding ScheduleModel.ScheduleType}">
+                <Picker.Items>
+                    <x:String>TimeBased</x:String>
+                    <x:String>UsageBased</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label 
+                Text="Time Interval" />
+            <Entry 
+                Placeholder="Interval"
+                Text="{Binding ScheduleModel.TimeInterval}"
+                Keyboard="Numeric" />
+
+            <Label 
+                Text="Time Interval Unit" />
+            <Picker 
+                ItemsSource="{Binding Units}"
+                SelectedItem="{Binding ScheduleModel.TimeIntervalUnit}" />
+
+            <Button 
+                Text="Save"
+                Command="{Binding SaveAsyncCommand}"
+                Margin="0,20,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
