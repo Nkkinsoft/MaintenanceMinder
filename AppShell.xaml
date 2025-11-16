@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MaintenanceMinder.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MaintenanceMinder.Views"
+    Title="MaintenanceMinder">
+
+    <TabBar>
+        <ShellContent
+            Title="Upcoming"
+            ContentTemplate="{DataTemplate local:UpcomingPage}"
+            Route="UpcomingPage"
+            Icon="clock.png" />
+
+        <ShellContent
+            Title="Items"
+            ContentTemplate="{DataTemplate local:ItemsPage}"
+            Route="ItemsPage"
+            Icon="list.png" />
+    </TabBar>
+
+</Shell>

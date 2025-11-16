@@ -1,0 +1,6 @@
+namespace MaintenanceMinder.Services;
+
+public interface IOcrService
+{
+    Task<string> ExtractTextFromImageAsync(string imagePath);
+}

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MaintenanceMinder.ViewModels"
+             x:Class="MaintenanceMinder.Views.UpcomingPage"
+             Title="{Binding Title}">
+
+    <ContentPage.BindingContext>
+        <vm:UpcomingViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,*">
+        <Button 
+            Grid.Row="0"
+            Text="Refresh"
+            Command="{Binding LoadAsyncCommand}"
+            Margin="10" />
+
+        <CollectionView 
+            Grid.Row="1"
+            ItemsSource="{Binding Reminders}"
+            Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10" ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label 
+                                Text="{Binding TaskName}"
+                                FontSize="18"
+                                FontAttributes="Bold">
+                                <Label.Triggers>
+                                    <DataTrigger 
+                                        TargetType="Label"
+                                        Binding="{Binding IsOverdue}"
+                                        Value="True">
+                                        <Setter Property="TextColor" Value="Red" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Label 
+                                Text="{Binding ItemName}"
+                                FontSize="14"
+                                TextColor="Gray" />
+                            <HorizontalStackLayout Spacing="5">
+                                <Label 
+                                    Text="Due:"
+                                    FontSize="12" />
+                                <Label 
+                                    Text="{Binding Reminder.NextDueAt, StringFormat='{0:MMM dd, yyyy}'}"
+                                    FontSize="12">
+                                    <Label.Triggers>
+                                        <DataTrigger 
+                                            TargetType="Label"
+                                            Binding="{Binding IsOverdue}"
+                                            Value="True">
+                                            <Setter Property="TextColor" Value="Red" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Label 
+                                    Text="(OVERDUE)"
+                                    FontSize="12"
+                                    TextColor="Red"
+                                    FontAttributes="Bold"
+                                    IsVisible="{Binding IsOverdue}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                        <Button 
+                            Grid.Column="1"
+                            Text="Complete"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:UpcomingViewModel}}, Path=CompleteAsyncCommand}"
+                            CommandParameter="{Binding Reminder}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>
